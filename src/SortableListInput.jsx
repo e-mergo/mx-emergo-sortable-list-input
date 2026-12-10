@@ -96,6 +96,11 @@ export function SortableListInput({
         const { active, over } = event;
         let newList, sortedList;
 
+        // When dropped outside of a valid target
+        if (!over) {
+            return;
+        }
+
         // When the list changed
         if (active.id !== over.id) {
             // Define new list
