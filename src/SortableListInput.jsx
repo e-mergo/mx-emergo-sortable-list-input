@@ -206,7 +206,7 @@ export function SortableListInput({
             modifiers={[restrictToVerticalAxis, restrictToParentElement]}
         >
             <ul
-                className={classNames(widgetClassName, "form-control sortable-list-input", {
+                className={classNames(widgetClassName, "form-control widget-sortable-list-input sortable-list-input", {
                     "item-interaction": "onlyHandle" !== handleType,
                     "handle-interaction": "onlyHandle" === handleType
                 })}

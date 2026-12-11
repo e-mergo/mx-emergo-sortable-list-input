@@ -79,10 +79,14 @@ export class preview extends Component {
         return (
             <Fragment>
                 <ul
-                    className={classNames(widgetClassName, "form-control sortable-list-input", {
-                        "item-interaction": "onlyHandle" !== handleType,
-                        "handle-interaction": "onlyHandle" === handleType
-                    })}
+                    className={classNames(
+                        widgetClassName,
+                        "form-control widget-sortable-list-input sortable-list-input",
+                        {
+                            "item-interaction": "onlyHandle" !== handleType,
+                            "handle-interaction": "onlyHandle" === handleType
+                        }
+                    )}
                     name={name}
                     disabled={disabled}
                 >

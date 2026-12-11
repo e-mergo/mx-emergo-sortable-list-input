@@ -1,4 +1,19 @@
-.sortable-list-input {
+:root {
+    // Lines between the list items, drawn by the list background showing through the gap
+    --widget-sortable-list-input-divider-color: #e7e7e9;
+    --widget-sortable-list-input-divider-width: 1px;
+
+    // List items
+    --widget-sortable-list-input-item-background: #fff;
+    --widget-sortable-list-input-item-background-disabled: #f8f8f8;
+    --widget-sortable-list-input-item-padding: 8px;
+    --widget-sortable-list-input-item-gap: 8px;
+
+    // Drag handle
+    --widget-sortable-list-input-handle-background-hover: #f9f9f9;
+}
+
+.widget-sortable-list-input {
     flex-direction: column;
     list-style: none;
     flex: 1;
@@ -8,16 +23,16 @@
     user-select: none;
 
     &.form-control {
-        grid-gap: 1px;
-        background-color: #e7e7e9;
+        grid-gap: var(--widget-sortable-list-input-divider-width);
+        background-color: var(--widget-sortable-list-input-divider-color);
         padding: 0px; // Enforce zero padding
     }
 
     .sortable-list-input-item {
         display: flex;
         flex-direction: row;
-        grid-gap: 8px;
-        padding: 8px;
+        grid-gap: var(--widget-sortable-list-input-item-gap);
+        padding: var(--widget-sortable-list-input-item-padding);
         cursor: inherit;
         will-change: transform;
 
@@ -40,7 +55,7 @@
 
         &:hover {
             .drag-handle {
-                background-color: #f9f9f9;
+                background-color: var(--widget-sortable-list-input-handle-background-hover);
             }
         }
 
@@ -51,16 +66,16 @@
 
     // Transfer disabled color to the list item to make the grid gap visible
     &.form-control[disabled] {
-        background-color: #e7e7e9;
+        background-color: var(--widget-sortable-list-input-divider-color);
 
         .sortable-list-input-item {
-            background-color: #f8f8f8;
+            background-color: var(--widget-sortable-list-input-item-background-disabled);
         }
     }
 
     &:not([disabled]) {
         .sortable-list-input-item {
-            background-color: #fff;
+            background-color: var(--widget-sortable-list-input-item-background);
         }
 
         // Both item and handle - overwrite button style

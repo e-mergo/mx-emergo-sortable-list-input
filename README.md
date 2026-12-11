@@ -62,10 +62,49 @@ Follow these steps to add the widget to your Mendix project:
 
 The widget is styled to blend in with the default styling of other input widgets in Mendix' Atlas UI. The widget can be styled through CSS in your project's theme styles.
 
--   'sortable-list-input' is the class name of the widget parent element.
--   'sortable-list-input-item' is the class name of each sortable list item.
--   'sortable-list-input-item-content' is the class name of the label of the sortable list item.
--   'drag-handle' is the class name of the drag handle in the sortable list item.
+-   **widget-sortable-list-input** defines the widget's list element. The element also has the `form-control` class of Atlas UI, and the `disabled` attribute when the widget is not editable.
+-   **sortable-list-input** is the previous class name of the list element. It is still set, so existing styles keep working, but use **widget-sortable-list-input** in new styles.
+-   **item-interaction** is added to the list element when the items can be dragged, with or without a handle.
+-   **handle-interaction** is added to the list element when only the handle can be dragged.
+-   **sortable-list-input-item** defines each sortable list item. The _List item class_ of the item is added to it.
+-   **is-sorting** is added to every list item while an item is being dragged.
+-   **is-dragging** is added to the list item that is being dragged.
+-   **sortable-list-input-item-content** defines the label or content of a list item.
+-   **drag-handle** defines the drag handle of a list item.
+
+These CSS custom properties control the colors and spacing of the list:
+
+```
+// Color of the lines between the list items, and of the list background when it is not editable. Default: #e7e7e9
+--widget-sortable-list-input-divider-color
+
+// Width of the lines between the list items. Default: 1px
+--widget-sortable-list-input-divider-width
+
+// Background of the list items. Default: #fff
+--widget-sortable-list-input-item-background
+
+// Background of the list items when the widget is not editable. Default: #f8f8f8
+--widget-sortable-list-input-item-background-disabled
+
+// Padding of the list items. Default: 8px
+--widget-sortable-list-input-item-padding
+
+// Space between the drag handle and the label of a list item. Default: 8px
+--widget-sortable-list-input-item-gap
+
+// Background of the drag handle when the list item is hovered. Default: #f9f9f9
+--widget-sortable-list-input-handle-background-hover
+```
+
+Set them on the widget to change one widget, or on `:root` to change all widgets in your app. For example, for a dark list:
+
+```css
+.widget-sortable-list-input.my-dark-list {
+    --widget-sortable-list-input-divider-color: #4d4d4d;
+    --widget-sortable-list-input-item-background: #3b3b3b;
+}
+```
 
 ## FAQ
 
@@ -81,6 +120,8 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 #### 1.3.0 - Unreleased
 
+-   Added CSS custom properties for the colors and spacing of the list, see Styling.
+-   Added the **widget-sortable-list-input** class name to the list element. The previous **sortable-list-input** class name is still set.
 -   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.
 -   Fixed an error when a dragged item is dropped outside of the list.
 -   Fixed the drag handle for screen readers: it is named after the item's label when only the handle is used for sorting, and hidden otherwise.
