@@ -63,7 +63,6 @@ Follow these steps to add the widget to your Mendix project:
 The widget is styled to blend in with the default styling of other input widgets in Mendix' Atlas UI. The widget can be styled through CSS in your project's theme styles.
 
 -   **widget-sortable-list-input** defines the widget's list element. The element also has the `form-control` class of Atlas UI, and the `disabled` attribute when the widget is not editable.
--   **sortable-list-input** is the previous class name of the list element. It is still set, so existing styles keep working, but use **widget-sortable-list-input** in new styles.
 -   **item-interaction** is added to the list element when the items can be dragged, with or without a handle.
 -   **handle-interaction** is added to the list element when only the handle can be dragged.
 -   **sortable-list-input-item** defines each sortable list item. The _List item class_ of the item is added to it.
