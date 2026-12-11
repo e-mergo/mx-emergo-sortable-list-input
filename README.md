@@ -79,7 +79,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 ## Changelog
 
-#### 1.2.1
+#### 1.3.0 - Unreleased
 
 -   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.
 -   Fixed an error when a dragged item is dropped outside of the list.
