@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, useId } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import classNames from "classnames";
@@ -23,6 +23,9 @@ export function SortableItem({ id, data, disabled, handleType }) {
             animateLayoutChanges: () => false // Resolve jump effect on drag end
         });
 
+    // Define the content element id, used for naming the drag handle
+    const contentId = useId();
+
     // Define transition styles
     const style = {
         transform: CSS.Translate.toString(transform),
@@ -34,6 +37,8 @@ export function SortableItem({ id, data, disabled, handleType }) {
     const withHandle = "onlyHandle" !== handleType;
     const onlyHandle = "onlyHandle" === handleType;
 
+    // When only the handle is interactive, name it after the item's content. Otherwise the item itself is
+    // the interactive element, so hide the decorative handle from assistive technology.
     return (
         <li
             ref={setNodeRef}
@@ -51,17 +56,23 @@ export function SortableItem({ id, data, disabled, handleType }) {
                     type="button"
                     className="drag-handle"
                     tabIndex={onlyHandle || -1}
+                    aria-labelledby={onlyHandle ? contentId : undefined}
+                    aria-hidden={onlyHandle ? undefined : true}
                     {...(onlyHandle && listeners)}
                     {...(onlyHandle && attributes)}
                     disabled={disabled}
                 >
-                    ::
+                    <span aria-hidden="true">::</span>
                 </button>
             )}
             {data.content ? (
-                <div className="sortable-list-input-item-content">{data.content}</div>
+                <div id={contentId} className="sortable-list-input-item-content">
+                    {data.content}
+                </div>
             ) : (
-                <span className="sortable-list-input-item-content">{data.label}</span>
+                <span id={contentId} className="sortable-list-input-item-content">
+                    {data.label}
+                </span>
             )}
         </li>
     );
