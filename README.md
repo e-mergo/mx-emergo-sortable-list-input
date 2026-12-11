@@ -38,6 +38,8 @@ Set the action to trigger when the input value is changed.
 
 Set the items for the sortable list. Choose from any data source type that returns an entity. Set the display label of the sortable items through either an entity's attribute, an expression or custom widget content. Set the key or value used for setting up the result of the sorted list through either an entity's attribute or an expression. Use this for differentiating between the sorted label versus the corresponding value (numeric or otherwise) that will be stored.
 
+A key attribute is stored as its raw value, so the result is the same for every user's language and locale: an enumeration attribute stores the enumeration key (not its caption), and a numeric attribute stores plain digits with a `.` as decimal point and without group separators, like `1234.5`.
+
 ### Randomize objects
 
 Set whether the initial load of the sortable list items should be randomized.
@@ -76,6 +78,12 @@ E-mergo provides paid support through standard support contracts. For other scen
 Requests for additional features can be posted in the widget's GitHub repository. Depending on your own code samples and the availability of E-mergo developers your request may be considered and included.
 
 ## Changelog
+
+#### 1.2.1
+
+-   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.
+-   Fixed an error when a dragged item is dropped outside of the list.
+-   Fixed the drag handle for screen readers: it is named after the item's label when only the handle is used for sorting, and hidden otherwise.
 
 #### 1.2.0 - 20260114
 

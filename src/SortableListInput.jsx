@@ -11,6 +11,7 @@ import classNames from "classnames";
 import shuffle from "shuffle-array";
 import { Alert } from "./components/Alert";
 import { SortableItem } from "./components/SortableItem";
+import { getItemKey } from "./util/item-key";
 import "./ui/SortableListInput.scss";
 
 /**
@@ -152,7 +153,7 @@ export function SortableListInput({
         let aList = dataSource.items.map(i => {
             // Get label and key from attributes
             const label = displayValue?.get(i).displayValue || displayExpression?.get(i).value || "";
-            const key = sortValue?.get(i).displayValue || sortExpression?.get(i).value || label;
+            const key = getItemKey(sortValue?.get(i).value) || sortExpression?.get(i).value || label;
 
             return {
                 id: key,
@@ -166,8 +167,8 @@ export function SortableListInput({
         });
 
         // Adhere to registered sorting
-        if (valueAttribute.displayValue) {
-            valueAttribute.displayValue.split(separator).forEach((item, newIndex) => {
+        if (valueAttribute.value) {
+            valueAttribute.value.split(separator).forEach((item, newIndex) => {
                 const currIndex = aList.findIndex(i => i.data.key === item);
 
                 // When found, move each item to their new index
@@ -187,7 +188,7 @@ export function SortableListInput({
         isDataSourceAvailable,
         dataSource.items,
         itemClassName,
-        valueAttribute.displayValue,
+        valueAttribute.value,
         randomizeObjects,
         displayValue,
         displayExpression,
