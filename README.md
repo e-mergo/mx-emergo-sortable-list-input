@@ -124,6 +124,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 -   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.
 -   Fixed an error when a dragged item is dropped outside of the list.
 -   Fixed an error when _Randomize objects_ is set to Attribute or Expression without setting the attribute or expression, and an empty list when the attribute's value is unavailable. The objects are then not randomized.
+-   Fixed randomized objects being shuffled again each time the data source reloads, for example after a commit on the page, until the user sorted the list. The random order is now kept, and objects added later are shown at the end.
 -   Fixed restoring the saved order when it contains a key that is no longer in the data source, which put the items after it in the wrong position. Items that are not in the saved order are shown after the saved items, in data source order.
 -   Fixed the drag handle for screen readers: it is named after the item's label when only the handle is used for sorting, and hidden otherwise.
 

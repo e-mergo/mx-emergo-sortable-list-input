@@ -1,4 +1,4 @@
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import {
     arrayMove,
@@ -65,6 +65,9 @@ export function SortableListInput({
 
     // Define state for whether to randomize objects
     const [randomizeObjects, setRandomizeObjects] = useState(null);
+
+    // Keys in the random order of the initial load, kept so the order does not change when the data source reloads
+    const randomOrder = useRef(null);
 
     // Define the list separator
     const separator = listSeparator?.value || "/";
@@ -166,7 +169,15 @@ export function SortableListInput({
 
             // Or maybe set initial randomization
         } else if (randomizeObjects) {
-            shuffle(aList);
+            // Shuffle once, on the first load with items. Items added later follow in their data source order.
+            if (!randomOrder.current && aList.length) {
+                randomOrder.current = shuffle(
+                    aList.map(i => i.data.key),
+                    { copy: true }
+                );
+            }
+
+            aList = orderByKeys(aList, randomOrder.current || []);
         }
 
         // Update the list
