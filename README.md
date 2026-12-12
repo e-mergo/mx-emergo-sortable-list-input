@@ -133,7 +133,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 ## Changelog
 
-#### 1.3.0 - Unreleased
+#### 1.3.0 - 20261212
 
 -   Added CSS custom properties for the colors and spacing of the list, see Styling.
 -   Added the **widget-sortable-list-input** class name to the list element. The previous **sortable-list-input** class name is still set.
