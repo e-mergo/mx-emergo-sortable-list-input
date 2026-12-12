@@ -13,6 +13,7 @@ import { Alert } from "./components/Alert";
 import { SortableItem } from "./components/SortableItem";
 import { getItemKey } from "./util/item-key";
 import { orderByKeys } from "./util/list-order";
+import { getRandomizeObjects } from "./util/randomize-objects";
 import "./ui/SortableListInput.scss";
 
 /**
@@ -124,24 +125,16 @@ export function SortableListInput({
         }
     };
 
-    // Define randomizeObjects
+    // Define randomizeObjects once, as soon as it is known
     if (null === randomizeObjects) {
-        switch (randomizeObjectsType) {
-            case "static":
-                setRandomizeObjects(!!randomizeObjectsStatic);
-                break;
-            case "attribute":
-                if ("available" === randomizeObjectsAttribute.status) {
-                    setRandomizeObjects(!!randomizeObjectsAttribute.value);
-                }
-                break;
-            case "expression":
-                if ("available" === randomizeObjectsExpression.status) {
-                    setRandomizeObjects(!!randomizeObjectsExpression.value);
-                }
-                break;
-            default:
-                break;
+        const isRandomized = getRandomizeObjects(randomizeObjectsType, {
+            isStatic: randomizeObjectsStatic,
+            attribute: randomizeObjectsAttribute,
+            expression: randomizeObjectsExpression
+        });
+
+        if (null !== isRandomized) {
+            setRandomizeObjects(isRandomized);
         }
     }
 
