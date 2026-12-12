@@ -19,7 +19,8 @@
             <propertyGroup caption="Data source">
                 <property key="valueAttribute" type="attribute">
                     <caption>Value attribute</caption>
-                    <description />
+                    <description
+                    >Stores the sorted list: the keys of the sortable objects in their order, joined with the list separator, like 'A/B/C'. Stays empty until the user sorts the list.</description>
                     <attributeTypes>
                         <attributeType name="String" />
                     </attributeTypes>
@@ -27,14 +28,15 @@
                 <property key="listSeparator" type="expression" defaultValue="'/'">
                     <caption>List separator</caption>
                     <description
-                    >Character(s) used for separating the sorted list values. Defaults to / when empty.</description>
+                    >Text that separates the keys in the value attribute. Defaults to / when empty. Keys must not contain the list separator: such a key is split when the list is loaded again, and its object loses its position. Choose a separator that cannot occur in the keys.</description>
                     <returnType type="String" />
                 </property>
             </propertyGroup>
             <propertyGroup caption="Interaction">
                 <property key="handleType" type="enumeration" defaultValue="itemWithHandle">
                     <caption>Sorting handle</caption>
-                    <description>Select how the sorting interaction is provided to the user.</description>
+                    <description
+                    >How the user picks up an item: by dragging the whole item, by dragging the item or its handle, or only by its handle. With the handle only, the rest of the item stays free for interaction, like clicking widgets in a content label.</description>
                     <enumerationValues>
                         <enumerationValue key="itemWithoutHandle">Item without handle</enumerationValue>
                         <enumerationValue key="itemWithHandle">Both item and handle</enumerationValue>
@@ -54,7 +56,8 @@
             <propertyGroup caption="Events">
                 <property key="onChange" type="action">
                     <caption>On change</caption>
-                    <description />
+                    <description
+                    >Runs after the user moved an item, once the value attribute holds the new order.</description>
                 </property>
             </propertyGroup>
         </propertyGroup>
@@ -62,11 +65,13 @@
             <propertyGroup caption="Sortable objects">
                 <property key="dataSource" type="datasource" isList="true">
                     <caption>Data source</caption>
-                    <description />
+                    <description
+                    >The objects to sort. When the value attribute holds a sorted list, the objects are shown in that order. Objects that are not in it follow in the order of the data source.</description>
                 </property>
                 <property key="displayType" type="enumeration" defaultValue="displayValue">
                     <caption>Label type</caption>
-                    <description />
+                    <description
+                    >How the label of each object is shown: an attribute, an expression or widgets.</description>
                     <enumerationValues>
                         <enumerationValue key="displayValue">Attribute</enumerationValue>
                         <enumerationValue key="displayExpression">Expression</enumerationValue>
@@ -75,23 +80,27 @@
                 </property>
                 <property key="displayValue" dataSource="dataSource" type="attribute">
                     <caption>Label attribute</caption>
-                    <description />
+                    <description
+                    >Attribute shown as the label of each object. Also stored as the key when no key is set.</description>
                     <attributeTypes>
                         <attributeType name="String" />
                     </attributeTypes>
                 </property>
                 <property key="displayExpression" dataSource="dataSource" type="expression">
                     <caption>Label expression</caption>
-                    <description />
+                    <description
+                    >Text shown as the label of each object. Also stored as the key when no key is set.</description>
                     <returnType type="String" />
                 </property>
                 <property key="displayContent" dataSource="dataSource" type="widgets">
                     <caption>Label content</caption>
-                    <description />
+                    <description
+                    >Widgets shown as the label of each object. Requires a key, because content has no text to store as the key.</description>
                 </property>
                 <property key="sortType" type="enumeration" defaultValue="sortValue">
                     <caption>Key type</caption>
-                    <description />
+                    <description
+                    >Where the key of each object comes from. The keys are stored in the value attribute, so they should be unique and should not change.</description>
                     <enumerationValues>
                         <enumerationValue key="sortValue">Attribute</enumerationValue>
                         <enumerationValue key="sortExpression">Expression</enumerationValue>
@@ -100,7 +109,7 @@
                 <property key="sortValue" dataSource="dataSource" type="attribute" required="false">
                     <caption>Key attribute</caption>
                     <description
-                    >The key or value of the sortable items that will be stored in the sorted list. Defaults to the 'Label attribute' or 'Label expression' when empty.</description>
+                    >Value stored in the value attribute for each object. Enumerations store their key and numbers plain digits, the same for every language. When empty, the label is used. Required when the label is set through content. Keys should be unique. Keys must not contain the list separator: such a key is split when the list is loaded again, and its object loses its position.</description>
                     <attributeTypes>
                         <attributeType name="String" />
                         <attributeType name="AutoNumber" />
@@ -113,12 +122,13 @@
                 <property key="sortExpression" dataSource="dataSource" type="expression">
                     <caption>Key expression</caption>
                     <description
-                    >The key or value of the sortable items that will be stored in the sorted list. Defaults to the 'Label attribute' or 'Label expression' when empty.</description>
+                    >Value stored in the value attribute for each object. When the expression returns an empty text, the label is used. Keys should be unique. Keys must not contain the list separator: such a key is split when the list is loaded again, and its object loses its position.</description>
                     <returnType type="String" />
                 </property>
                 <property key="randomizeObjectsType" type="enumeration" defaultValue="static">
                     <caption>Randomize objects</caption>
-                    <description />
+                    <description
+                    >Whether to shuffle the objects when the list is shown while nothing is stored yet. Once the user sorts the list, the stored order is used.</description>
                     <enumerationValues>
                         <enumerationValue key="static">Static</enumerationValue>
                         <enumerationValue key="attribute">Attribute</enumerationValue>
@@ -128,12 +138,12 @@
                 <property key="randomizeObjectsStatic" type="boolean" defaultValue="false">
                     <caption>&#160;</caption>
                     <description
-                    >Whether to apply random sorting on initial load. If not, the load order of the data source is used.</description>
+                    >Shuffle the objects on initial load. If not, the order of the data source is used.</description>
                 </property>
                 <property key="randomizeObjectsAttribute" type="attribute" required="false">
                     <caption>&#160;</caption>
                     <description
-                    >Whether to apply random sorting on initial load. If not, the load order of the data source is used.</description>
+                    >Shuffle the objects on initial load when this attribute is true. If not, or when no attribute is selected, the order of the data source is used.</description>
                     <attributeTypes>
                         <attributeType name="Boolean" />
                     </attributeTypes>
@@ -141,12 +151,12 @@
                 <property key="randomizeObjectsExpression" type="expression" required="false">
                     <caption>&#160;</caption>
                     <description
-                    >Whether to apply random sorting on initial load. If not, the load order of the data source is used.</description>
+                    >Shuffle the objects on initial load when this expression is true. If not, or when the expression is empty, the order of the data source is used.</description>
                     <returnType type="Boolean" />
                 </property>
                 <property key="itemClassName" dataSource="dataSource" type="expression" required="false">
                     <caption>List item class</caption>
-                    <description />
+                    <description>Class names added to the list item of each object, for styling.</description>
                     <returnType type="String" />
                 </property>
             </propertyGroup>
