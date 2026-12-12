@@ -37,7 +37,7 @@ import "./ui/SortableListInput.scss";
  * @param {Object}  options.randomizeObjectsAttribute  Attribute sortable object randomization.
  * @param {Object}  options.randomizeObjectsExpression Expression sortable object randomization.
  * @param {Object}  options.onChange                   OnChange action definition.
- * @param {String}  options.name                       Mendix widget element name.
+ * @param {String}  options.id                         Mendix widget element id, which the widget's label refers to.
  * @param {Number}  options.tabIndex                   Mendix widget element tabindex.
  */
 export function SortableListInput({
@@ -57,11 +57,24 @@ export function SortableListInput({
     randomizeObjectsAttribute,
     randomizeObjectsExpression,
     onChange,
-    name,
+    id,
     tabIndex
 }) {
     // Define state for the sorted list
     const [list, setList] = useState([]);
+
+    // Ids of the widget's label and validation message. Mendix gives the label of the Label setting the widget's id
+    // followed by "-label".
+    const labelId = `${id}-label`;
+    const validationId = `${id}-error`;
+
+    // Define state for whether the widget's label is shown, only known after rendering
+    const [hasLabel, setHasLabel] = useState(false);
+
+    // Look up the label, which Mendix renders outside of the widget
+    useEffect(() => {
+        setHasLabel(!!document.getElementById(labelId));
+    }, [labelId]);
 
     // Define state for whether to randomize objects
     const [randomizeObjects, setRandomizeObjects] = useState(null);
@@ -84,10 +97,10 @@ export function SortableListInput({
     /**
      * Return the index of the item with the provided id
      *
-     * @param  {String} id Item identifier
-     * @return {Number}    Item index
+     * @param  {String} itemId Item identifier
+     * @return {Number}        Item index
      */
-    const getIndex = id => list.findIndex(i => i.id === id);
+    const getIndex = itemId => list.findIndex(i => i.id === itemId);
 
     // Define input sensors for pointer (mouse + touch) and keyboard
     const sensors = useSensors(
@@ -209,7 +222,13 @@ export function SortableListInput({
                     "item-interaction": "onlyHandle" !== handleType,
                     "handle-interaction": "onlyHandle" === handleType
                 })}
-                name={name}
+                id={id}
+                // Named after the widget's label, described by the validation message
+                aria-labelledby={hasLabel ? labelId : undefined}
+                aria-describedby={valueAttribute.validation ? validationId : undefined}
+                aria-invalid={valueAttribute.validation ? true : undefined}
+                aria-disabled={disabled || undefined}
+                // Not valid on a list, but kept for the disabled styles of the widget and of existing themes
                 disabled={disabled}
                 tabIndex={disabled ? -1 : tabIndex}
             >
@@ -219,7 +238,7 @@ export function SortableListInput({
                     ))}
                 </SortableContext>
             </ul>
-            <Alert>{valueAttribute.validation}</Alert>
+            <Alert id={validationId}>{valueAttribute.validation}</Alert>
         </DndContext>
     );
 }

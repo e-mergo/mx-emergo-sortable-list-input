@@ -131,6 +131,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 -   Fixed sorting objects that share a key or have no key, like objects with custom widget content without a key. Dragging such objects moved the wrong object or failed.
 -   Fixed restoring the saved order when it contains a key that is no longer in the data source, which put the items after it in the wrong position. Items that are not in the saved order are shown after the saved items, in data source order.
 -   Fixed the drag handle for screen readers: it is named after the item's label when only the handle is used for sorting, and hidden otherwise.
+-   Fixed screen readers not announcing the widget's label, validation message and read-only state for the list. The list is now named after the label of the _Label_ setting and described by the validation message. The list no longer has a `name` attribute.
 
 #### 1.2.0 - 20260114
 
