@@ -151,5 +151,68 @@
                 </property>
             </propertyGroup>
         </propertyGroup>
+        <propertyGroup caption="Captions">
+            <propertyGroup caption="Screen readers">
+                <property key="screenReaderInstructions" type="textTemplate" required="false">
+                    <caption>Instructions</caption>
+                    <description
+                    >Read by screen readers when an item gets focus, explaining how to sort with the keyboard. Not shown on screen.</description>
+                    <translations>
+                        <translation
+                            lang="en_US"
+                        >To pick up an item, press space or enter. While dragging, use the up and down arrow keys to move the item. Press space or enter again to drop the item in its new position, or press escape to cancel.</translation>
+                        <translation
+                            lang="nl_NL"
+                        >Druk op spatie of Enter om een item op te pakken. Gebruik tijdens het slepen de pijltjestoetsen omhoog en omlaag om het item te verplaatsen. Druk nogmaals op spatie of Enter om het item op de nieuwe positie neer te zetten, of druk op Escape om te annuleren.</translation>
+                    </translations>
+                </property>
+                <property key="announceDragStart" type="textTemplate" required="false">
+                    <caption>Picked up</caption>
+                    <description
+                    >Announced when an item is picked up. Use %label% for the item's label, %position% for its position and %total% for the number of items. Leave empty to announce nothing.</description>
+                    <translations>
+                        <translation
+                            lang="en_US"
+                        >Picked up %label%. It is in position %position% of %total%.</translation>
+                        <translation
+                            lang="nl_NL"
+                        >%label% opgepakt. Het staat op positie %position% van %total%.</translation>
+                    </translations>
+                </property>
+                <property key="announceDragOver" type="textTemplate" required="false">
+                    <caption>Moved</caption>
+                    <description
+                    >Announced when a picked up item is moved. Use %label% for the item's label, %position% for its new position and %total% for the number of items. Leave empty to announce nothing.</description>
+                    <translations>
+                        <translation lang="en_US">%label% was moved to position %position% of %total%.</translation>
+                        <translation
+                            lang="nl_NL"
+                        >%label% is verplaatst naar positie %position% van %total%.</translation>
+                    </translations>
+                </property>
+                <property key="announceDragEnd" type="textTemplate" required="false">
+                    <caption>Dropped</caption>
+                    <description
+                    >Announced when an item is dropped. Use %label% for the item's label, %position% for its new position and %total% for the number of items. Leave empty to announce nothing.</description>
+                    <translations>
+                        <translation lang="en_US">%label% was dropped in position %position% of %total%.</translation>
+                        <translation lang="nl_NL">%label% is neergezet op positie %position% van %total%.</translation>
+                    </translations>
+                </property>
+                <property key="announceDragCancel" type="textTemplate" required="false">
+                    <caption>Cancelled</caption>
+                    <description
+                    >Announced when moving an item is cancelled. Use %label% for the item's label, %position% for its original position and %total% for the number of items. Leave empty to announce nothing.</description>
+                    <translations>
+                        <translation
+                            lang="en_US"
+                        >Moving was cancelled. %label% is back in position %position% of %total%.</translation>
+                        <translation
+                            lang="nl_NL"
+                        >Verplaatsen geannuleerd. %label% staat weer op positie %position% van %total%.</translation>
+                    </translations>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
     </properties>
 </widget>

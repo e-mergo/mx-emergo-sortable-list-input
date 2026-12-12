@@ -11,6 +11,7 @@ import classNames from "classnames";
 import shuffle from "shuffle-array";
 import { Alert } from "./components/Alert";
 import { SortableItem } from "./components/SortableItem";
+import { formatAnnouncement } from "./util/announcements";
 import { getItemKey } from "./util/item-key";
 import { orderByKeys } from "./util/list-order";
 import { getRandomizeObjects } from "./util/randomize-objects";
@@ -37,6 +38,11 @@ import "./ui/SortableListInput.scss";
  * @param {Object}  options.randomizeObjectsAttribute  Attribute sortable object randomization.
  * @param {Object}  options.randomizeObjectsExpression Expression sortable object randomization.
  * @param {Object}  options.onChange                   OnChange action definition.
+ * @param {Object}  options.screenReaderInstructions   Screen reader instructions for sorting with the keyboard.
+ * @param {Object}  options.announceDragStart          Screen reader announcement when an item is picked up.
+ * @param {Object}  options.announceDragOver           Screen reader announcement when an item is moved.
+ * @param {Object}  options.announceDragEnd            Screen reader announcement when an item is dropped.
+ * @param {Object}  options.announceDragCancel         Screen reader announcement when moving is cancelled.
  * @param {String}  options.id                         Mendix widget element id, which the widget's label refers to.
  * @param {Number}  options.tabIndex                   Mendix widget element tabindex.
  */
@@ -57,6 +63,11 @@ export function SortableListInput({
     randomizeObjectsAttribute,
     randomizeObjectsExpression,
     onChange,
+    screenReaderInstructions,
+    announceDragStart,
+    announceDragOver,
+    announceDragEnd,
+    announceDragCancel,
     id,
     tabIndex
 }) {
@@ -101,6 +112,50 @@ export function SortableListInput({
      * @return {Number}        Item index
      */
     const getIndex = itemId => list.findIndex(i => i.id === itemId);
+
+    /**
+     * Return the label of the item with the provided id, for screen reader announcements
+     *
+     * Items with content have no label, so their visible text is used, or else their key.
+     *
+     * @param  {String} itemId Item identifier
+     * @return {String}        Item label
+     */
+    const getLabel = itemId => {
+        const item = list.find(i => i.id === itemId);
+        const content = document.querySelector(
+            `[data-sortable-id="${window.CSS.escape(String(itemId))}"] .sortable-list-input-item-content`
+        );
+
+        return item?.data.label || content?.textContent.trim() || item?.data.key || "";
+    };
+
+    /**
+     * Return a screen reader announcement about an item
+     *
+     * @param  {Object} text     Announcement text template.
+     * @param  {String} itemId   Identifier of the moved item.
+     * @param  {String} targetId Optional. Identifier of the item whose position the moved item takes.
+     * @return {String|undefined} Announcement, or undefined to announce nothing
+     */
+    const announce = (text, itemId, targetId = itemId) =>
+        formatAnnouncement(text?.value, {
+            label: getLabel(itemId),
+            position: getIndex(targetId) + 1,
+            total: list.length
+        });
+
+    // Define the screen reader texts, replacing the English defaults, which name items by their object id
+    const accessibility = {
+        screenReaderInstructions: { draggable: screenReaderInstructions?.value || "" },
+        announcements: {
+            onDragStart: ({ active }) => announce(announceDragStart, active.id),
+            onDragOver: ({ active, over }) => (over ? announce(announceDragOver, active.id, over.id) : undefined),
+            onDragEnd: ({ active, over }) =>
+                over ? announce(announceDragEnd, active.id, over.id) : announce(announceDragCancel, active.id),
+            onDragCancel: ({ active }) => announce(announceDragCancel, active.id)
+        }
+    };
 
     // Define input sensors for pointer (mouse + touch) and keyboard
     const sensors = useSensors(
@@ -216,6 +271,7 @@ export function SortableListInput({
             collisionDetection={closestCenter}
             onDragEnd={onDragEnd}
             modifiers={[restrictToVerticalAxis, restrictToParentElement]}
+            accessibility={accessibility}
         >
             <ul
                 className={classNames(widgetClassName, "form-control widget-sortable-list-input sortable-list-input", {

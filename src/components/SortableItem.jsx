@@ -47,6 +47,8 @@ export function SortableItem({ id, data, disabled, handleType }) {
                 "is-dragging": isDragging
             })}
             style={style}
+            // Lets screen reader announcements find the item's text
+            data-sortable-id={id}
             {...(withHandle && listeners)}
             {...(withHandle && attributes)}
         >

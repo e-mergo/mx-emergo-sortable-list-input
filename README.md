@@ -50,6 +50,12 @@ Set whether the initial load of the sortable list items should be randomized.
 
 Set the expression for the list item class name.
 
+### Screen readers
+
+The list can be sorted with the keyboard: press space or enter to pick up an item, move it with the up and down arrow keys, and press space or enter again to drop it, or escape to cancel. Screen readers read instructions for this when an item gets focus, and announce when an item is picked up, moved, dropped or put back.
+
+The texts can be changed and translated in the "Screen readers" captions: 1) Instructions, 2) Picked up, 3) Moved, 4) Dropped and 5) Cancelled. In the announcements, use `%label%` for the item's label, `%position%` for its position and `%total%` for the number of items. Items whose label is set through content are announced by their visible text. Leave an announcement empty to announce nothing.
+
 ## Usage
 
 Follow these steps to add the widget to your Mendix project:
@@ -123,6 +129,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 -   Added CSS custom properties for the colors and spacing of the list, see Styling.
 -   Added the **widget-sortable-list-input** class name to the list element. The previous **sortable-list-input** class name is still set.
+-   Added translatable screen reader instructions and announcements for sorting, in the "Screen readers" captions. Announcements name the item by its label and its position in the list, instead of an internal identifier, and are available in English and Dutch.
 -   Changed the _Key attribute_ to be required when the label is set through content. Studio Pro shows an error for a widget with a content label and no key attribute, so set a key attribute in these widgets when upgrading.
 -   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.
 -   Fixed an error when a dragged item is dropped outside of the list.
