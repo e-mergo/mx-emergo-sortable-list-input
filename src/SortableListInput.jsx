@@ -12,6 +12,7 @@ import shuffle from "shuffle-array";
 import { Alert } from "./components/Alert";
 import { SortableItem } from "./components/SortableItem";
 import { getItemKey } from "./util/item-key";
+import { orderByKeys } from "./util/list-order";
 import "./ui/SortableListInput.scss";
 
 /**
@@ -166,16 +167,9 @@ export function SortableListInput({
             };
         });
 
-        // Adhere to registered sorting
+        // Adhere to registered sorting. Items that are not in it follow in their data source order.
         if (valueAttribute.value) {
-            valueAttribute.value.split(separator).forEach((item, newIndex) => {
-                const currIndex = aList.findIndex(i => i.data.key === item);
-
-                // When found, move each item to their new index
-                if (-1 !== currIndex) {
-                    aList = arrayMove(aList, currIndex, newIndex);
-                }
-            });
+            aList = orderByKeys(aList, valueAttribute.value.split(separator));
 
             // Or maybe set initial randomization
         } else if (randomizeObjects) {
