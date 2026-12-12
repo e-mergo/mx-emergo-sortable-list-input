@@ -1,4 +1,5 @@
 import { hidePropertiesIn } from "@mendix/pluggable-widgets-tools";
+import { getConfigurationProblems } from "./util/configuration-problems";
 
 // Define conditional properties for randomizeObjectsType
 const keysToHideByRandomizeObjectsType = {
@@ -192,4 +193,16 @@ export function getPreview(values, isDarkMode, version) {
  */
 export function getCustomCaption(values, platform) {
     return "Sortable List";
+}
+
+/**
+ * Return the configuration problems to show in Studio Pro
+ *
+ * @since 1.3.0
+ *
+ * @param  {Object} values Widget property values.
+ * @return {Array}  Problems
+ */
+export function check(values) {
+    return getConfigurationProblems(values);
 }
