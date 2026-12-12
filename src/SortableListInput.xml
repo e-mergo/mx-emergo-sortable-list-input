@@ -20,7 +20,7 @@
                 <property key="valueAttribute" type="attribute">
                     <caption>Value attribute</caption>
                     <description
-                    >Stores the sorted list: the keys of the sortable objects in their order, joined with the list separator, like 'A/B/C'. Stays empty until the user sorts the list.</description>
+                    >Stores the sorted list: the keys of the sortable objects in their order, joined with the list separator, like 'A/B/C'. Stays empty until the user sorts the list, unless Store initial order is on.</description>
                     <attributeTypes>
                         <attributeType name="String" />
                     </attributeTypes>
@@ -30,6 +30,12 @@
                     <description
                     >Text that separates the keys in the value attribute. Defaults to / when empty. Keys must not contain the list separator: such a key is split when the list is loaded again, and its object loses its position. Choose a separator that cannot occur in the keys.</description>
                     <returnType type="String" />
+                </property>
+                <property key="storeInitialOrder" type="expression" required="false" defaultValue="false">
+                    <caption>Store initial order</caption>
+                    <description
+                    >Store the order that is shown in the value attribute when the list is first shown and the value attribute is empty, so the order is stored also when the user does not sort the list. A random order is then kept. This changes the object without user input. Nothing is stored when the value attribute is not editable.</description>
+                    <returnType type="Boolean" />
                 </property>
             </propertyGroup>
             <propertyGroup caption="Interaction">
@@ -58,6 +64,11 @@
                     <caption>On change</caption>
                     <description
                     >Runs after the user moved an item, once the value attribute holds the new order.</description>
+                </property>
+                <property key="onLoad" type="action" required="false">
+                    <caption>On load</caption>
+                    <description
+                    >Runs once when the list is first shown. When Store initial order stores the order, it runs after the value attribute holds that order.</description>
                 </property>
             </propertyGroup>
         </propertyGroup>

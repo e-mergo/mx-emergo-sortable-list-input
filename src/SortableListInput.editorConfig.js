@@ -139,10 +139,14 @@ export function getPreview(values, isDarkMode, version) {
     // Color for secondary text
     const mutedColor = isDarkMode ? "#A6A6A6" : "#6C717C";
 
-    // Separator and randomization, shown after the value attribute
+    // Store initial order, unless its expression is literally false
+    const storesInitialOrder = !["", "false"].includes((values.storeInitialOrder || "").trim().toLowerCase());
+
+    // Separator, randomization and storing the initial order, shown after the value attribute
     const details = [
         `Separator ${(values.listSeparator || "").trim() || "'/'"}`,
-        getRandomizeDescription(values)
+        getRandomizeDescription(values),
+        storesInitialOrder && "Initial order stored"
     ].filter(Boolean);
 
     // Sortable object, repeated for the data source

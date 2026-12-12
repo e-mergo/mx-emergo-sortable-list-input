@@ -22,6 +22,12 @@ Set the attribute which will hold the result of the sorted list. The result will
 
 Set the character(s) used for separating the sorted list values.
 
+### Store initial order
+
+The value attribute stays empty until the user sorts the list. Turn on _Store initial order_ to store the order that is shown as soon as the list is first shown, so the order is stored also when the user accepts it without sorting. A microflow can then tell an accepted order from a list that was never shown, and a random order is kept when the page is opened again, once the object is saved.
+
+The order is only stored when the value attribute is empty and editable, so a stored order is never overwritten. Storing changes the object without user input: when the page is closed without saving, the user may be warned about unsaved changes. Objects that are added to the data source later are shown at the end, and are stored once the user sorts the list.
+
 ### Sorting handle
 
 Select how the sorting interaction is provided to the user: item without handle, both item and handle, or handle only.
@@ -30,9 +36,11 @@ Select how the sorting interaction is provided to the user: item without handle,
 
 Set the label, editability, and visibility of the input like any other input widget.
 
-### Events: On change
+### Events: On change, On load
 
-Set the action to trigger when the input value is changed.
+Set the action to trigger when the input value is changed by the user. It does not run when _Store initial order_ stores the order.
+
+Set the _On load_ action to trigger once when the list is first shown. When _Store initial order_ stores the order, the action runs after the value attribute holds that order.
 
 ### Sortable objects
 
@@ -129,6 +137,8 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 -   Added CSS custom properties for the colors and spacing of the list, see Styling.
 -   Added the **widget-sortable-list-input** class name to the list element. The previous **sortable-list-input** class name is still set.
+-   Added the _Store initial order_ setting, which stores the order that is shown when the list is first shown and nothing is stored yet.
+-   Added the _On load_ event, which runs once when the list is first shown.
 -   Added translatable screen reader instructions and announcements for sorting, in the "Screen readers" captions. Announcements name the item by its label and its position in the list, instead of an internal identifier, and are available in English and Dutch.
 -   Changed the _Key attribute_ to be required when the label is set through content. Studio Pro shows an error for a widget with a content label and no key attribute, so set a key attribute in these widgets when upgrading.
 -   Fixed the _Key attribute_ to store the raw value instead of the formatted display value. Enumeration attributes now store the enumeration key instead of the caption in the user's language, and numeric attributes store plain digits without locale formatting. Sorted lists stored earlier with enumeration captions or formatted numbers are not restored in their saved order, and microflows that parse them need updating.

@@ -37,8 +37,10 @@ import "./ui/SortableListInput.scss";
  * @param {Boolean} options.randomizeObjectsStatic     Static sortable object randomization.
  * @param {Object}  options.randomizeObjectsAttribute  Attribute sortable object randomization.
  * @param {Object}  options.randomizeObjectsExpression Expression sortable object randomization.
+ * @param {Object}  options.storeInitialOrder          Expression for whether to store the initial order. Since 1.3.0.
  * @param {Object}  options.onChange                   OnChange action definition.
- * @param {Object}  options.screenReaderInstructions   Screen reader instructions for sorting with the keyboard.
+ * @param {Object}  options.onLoad                     Action that runs once when the list is first shown. Since 1.3.0.
+ * @param {Object}  options.screenReaderInstructions  Screen reader instructions for sorting with the keyboard.
  * @param {Object}  options.announceDragStart          Screen reader announcement when an item is picked up.
  * @param {Object}  options.announceDragOver           Screen reader announcement when an item is moved.
  * @param {Object}  options.announceDragEnd            Screen reader announcement when an item is dropped.
@@ -62,7 +64,9 @@ export function SortableListInput({
     randomizeObjectsStatic,
     randomizeObjectsAttribute,
     randomizeObjectsExpression,
+    storeInitialOrder,
     onChange,
+    onLoad,
     screenReaderInstructions,
     announceDragStart,
     announceDragOver,
@@ -93,6 +97,11 @@ export function SortableListInput({
     // Keys in the random order of the initial load, kept so the order does not change when the data source reloads
     const randomOrder = useRef(null);
 
+    // Whether the list was shown for the first time, after which the initial order is stored and On load runs
+    const hasLoaded = useRef(false);
+    const [isLoaded, setIsLoaded] = useState(false);
+    const hasRunOnLoad = useRef(false);
+
     // Define the list separator
     const separator = listSeparator?.value || "/";
 
@@ -103,7 +112,9 @@ export function SortableListInput({
     const isDataSourceAvailable =
         !(!dataSource || "available" !== dataSource.status || !dataSource.items) &&
         null !== randomizeObjects &&
-        "available" === valueAttribute.status;
+        "available" === valueAttribute.status &&
+        // Wait for the expression, so the initial order is stored when it is on
+        "loading" !== storeInitialOrder?.status;
 
     /**
      * Return the index of the item with the provided id
@@ -249,12 +260,26 @@ export function SortableListInput({
             aList = orderByKeys(aList, randomOrder.current || []);
         }
 
+        // On the first load, store the shown order when asked to and nothing is stored yet
+        if (!hasLoaded.current) {
+            hasLoaded.current = true;
+
+            if (storeInitialOrder?.value && !valueAttribute.value && !valueAttribute.readOnly && aList.length) {
+                valueAttribute.setValue(aList.map(i => i.data.key).join(separator));
+            }
+
+            // Run On load after the initial order is stored
+            setIsLoaded(true);
+        }
+
         // Update the list
         setList(aList);
     }, [
         isDataSourceAvailable,
+        storeInitialOrder,
         dataSource.items,
         itemClassName,
+        valueAttribute,
         valueAttribute.value,
         randomizeObjects,
         displayValue,
@@ -264,6 +289,14 @@ export function SortableListInput({
         sortExpression,
         separator
     ]);
+
+    // Run On load once after the first load, as soon as the action can run
+    useEffect(() => {
+        if (isLoaded && !hasRunOnLoad.current && onLoad?.canExecute && !onLoad.isExecuting) {
+            hasRunOnLoad.current = true;
+            onLoad.execute();
+        }
+    }, [isLoaded, onLoad]);
 
     return (
         <DndContext
