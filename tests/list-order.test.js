@@ -40,6 +40,10 @@ describe("orderByKeys", () => {
         assert.deepEqual(keysOf(orderByKeys(items(["A", "B"]), "/B/".split("/"))), ["B", "A"]);
     });
 
+    it("restores items with an empty key at the position of an empty segment", () => {
+        assert.deepEqual(keysOf(orderByKeys(items(["", "A", "B"]), "B//A".split("/"))), ["B", "", "A"]);
+    });
+
     it("matches keys exactly", () => {
         assert.deepEqual(keysOf(orderByKeys(items(["a", "A", "A "]), ["A ", "A", "a"])), ["A ", "A", "a"]);
     });

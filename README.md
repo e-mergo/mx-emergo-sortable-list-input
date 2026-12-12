@@ -40,6 +40,8 @@ Set the items for the sortable list. Choose from any data source type that retur
 
 A key attribute is stored as its raw value, so the result is the same for every user's language and locale: an enumeration attribute stores the enumeration key (not its caption), and a numeric attribute stores plain digits with a `.` as decimal point and without group separators, like `1234.5`.
 
+Give every sortable object a unique key. Objects that share a key, or have no key, can still be sorted, but the stored result cannot tell them apart: when the list is loaded again, objects with the same key may swap places. When the label is set through custom widget content, always set a key, because content has no label to use as the key.
+
 ### Randomize objects
 
 Set whether the initial load of the sortable list items should be randomized.
@@ -125,6 +127,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 -   Fixed an error when a dragged item is dropped outside of the list.
 -   Fixed an error when _Randomize objects_ is set to Attribute or Expression without setting the attribute or expression, and an empty list when the attribute's value is unavailable. The objects are then not randomized.
 -   Fixed randomized objects being shuffled again each time the data source reloads, for example after a commit on the page, until the user sorted the list. The random order is now kept, and objects added later are shown at the end.
+-   Fixed sorting objects that share a key or have no key, like objects with custom widget content without a key. Dragging such objects moved the wrong object or failed.
 -   Fixed restoring the saved order when it contains a key that is no longer in the data source, which put the items after it in the wrong position. Items that are not in the saved order are shown after the saved items, in data source order.
 -   Fixed the drag handle for screen readers: it is named after the item's label when only the handle is used for sorting, and hidden otherwise.
 

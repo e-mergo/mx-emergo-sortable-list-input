@@ -153,7 +153,8 @@ export function SortableListInput({
             const key = getItemKey(sortValue?.get(i).value) || sortExpression?.get(i).value || label;
 
             return {
-                id: key,
+                // Identify items by their object, as keys can be empty or shared by several objects
+                id: i.id,
                 data: {
                     label: label,
                     key: key,
